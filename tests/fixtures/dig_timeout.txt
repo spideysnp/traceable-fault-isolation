@@ -1,0 +1,6 @@
+;; communications error to 10.77.2.53#53: timed out
+
+; <<>> DiG 9.20.11-4-Debian <<>> +time=2 +tries=1 web.tfi.test A
+;; global options: +cmd
+;; no servers could be reached
+

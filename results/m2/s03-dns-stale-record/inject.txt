@@ -1,0 +1,12 @@
+scenario s03
+ground truth DNS_STALE_RECORD
+Resolver record for web.tfi.test points at 10.77.2.99, a dead address on the lab subnet.
+injected at 2026-11-24T03:12:57Z
+
+$ docker exec tfi-resolver sed -i s/\^host-record=web\\.tfi\\.test\,10.77.2.80\$/host-record=web.tfi.test\,10.77.2.99/ /etc/dnsmasq.conf
+[exit 0]
+
+$ docker restart -t 2 tfi-resolver
+tfi-resolver
+[exit 0]
+

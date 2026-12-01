@@ -1,0 +1,8 @@
+scenario s06
+ground truth FW_DROP_ALL
+iptables on web drops every packet from the client address.
+injected at 2026-11-24T03:30:26Z
+
+$ docker run --rm --network container:tfi-web --cap-add NET_ADMIN --cap-add NET_RAW tfi-lab/injector:0.1 iptables -I INPUT -s 10.77.2.10 -j DROP
+[exit 0]
+

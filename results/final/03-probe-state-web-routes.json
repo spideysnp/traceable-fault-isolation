@@ -1,0 +1,39 @@
+{
+  "id": "P01",
+  "tool": "host_state",
+  "vantage": "web",
+  "container": "tfi-web",
+  "args": {
+    "host": "web",
+    "view": "routes"
+  },
+  "argv": [
+    "netstat",
+    "-rn"
+  ],
+  "command": "docker exec tfi-web netstat -rn",
+  "started_at": "2026-11-29T09:40:37.762Z",
+  "duration_ms": 64.2,
+  "exit_code": 0,
+  "stdout": "Kernel IP routing table\nDestination     Gateway         Genmask         Flags   MSS Window  irtt Iface\n10.77.2.0       0.0.0.0         255.255.255.0   U         0 0          0 eth0\n",
+  "stderr": "",
+  "parsed": {
+    "outcome": "listed",
+    "routes": [
+      {
+        "prefix": "10.77.2.0/24",
+        "via": null,
+        "dev": "eth0"
+      }
+    ],
+    "exit_code": 0,
+    "route_to": {
+      "client": {
+        "address": "10.77.2.10",
+        "route": "10.77.2.0/24"
+      }
+    }
+  },
+  "summary": "web routes: 1 entries; route to client 10.77.2.10: 10.77.2.0/24",
+  "attachments": null
+}

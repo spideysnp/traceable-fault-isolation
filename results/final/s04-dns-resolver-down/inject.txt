@@ -1,0 +1,11 @@
+scenario s04
+ground truth DNS_RESOLVER_DOWN
+Resolver container paused: the kernel still answers ARP and ICMP, and dnsmasq does not answer queries.
+injected at 2026-11-26T03:17:48Z
+
+$ docker pause tfi-resolver
+tfi-resolver
+[exit 0]
+
+
+fault check: active at 2026-11-26T03:17:49Z

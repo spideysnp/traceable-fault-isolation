@@ -1,0 +1,18 @@
+verified at 2026-11-24T03:08:09Z
+
+$ docker exec tfi-web netstat -ltn
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.11:38121        0.0.0.0:*               LISTEN      
+[exit 0]
+
+$ docker exec tfi-client ip route show
+10.77.2.0/24 dev eth0 proto kernel scope link src 10.77.2.10 
+[exit 0]
+
+$ docker exec tfi-client cat /etc/resolv.conf
+nameserver 10.77.2.53
+options timeout:2 attempts:1
+[exit 0]
+

@@ -1,0 +1,11 @@
+scenario s02
+ground truth SVC_DOWN
+nginx stopped on web; the web host stays up.
+injected at 2026-11-26T00:04:16Z
+
+$ docker exec tfi-web nginx -s stop
+2026/11/26 00:04:16 [notice] 114#114: signal process started
+[exit 0]
+
+
+fault check: active at 2026-11-26T00:04:17Z

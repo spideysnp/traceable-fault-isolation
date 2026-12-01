@@ -1,0 +1,10 @@
+scenario s05
+ground truth L3_CLIENT_NO_ROUTE
+Client main routing table flushed.
+injected at 2026-11-26T04:37:29Z
+
+$ docker exec tfi-client ip route flush table main
+[exit 0]
+
+
+fault check: active at 2026-11-26T04:37:30Z

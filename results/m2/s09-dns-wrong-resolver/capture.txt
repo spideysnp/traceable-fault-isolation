@@ -1,0 +1,73 @@
+reading from file -, link-type EN10MB (Ethernet), snapshot length 256
+2026-11-24 03:44:15.497768 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.53 tell 10.77.2.10, length 28
+2026-11-24 03:44:15.498429 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.53, length 28
+2026-11-24 03:44:15.498449 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:44:15.498466 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.53 is-at b2:77:d7:58:e3:6f, length 28
+2026-11-24 03:45:15.989697 IP (tos 0x0, ttl 64, id 50564, offset 0, flags [none], proto UDP (17), length 81)
+    10.77.2.10.46149 > 10.77.2.80.53: 829+ [1au] A? web.tfi.test. (53)
+2026-11-24 03:45:15.989833 IP (tos 0xc0, ttl 64, id 24828, offset 0, flags [none], proto ICMP (1), length 109)
+    10.77.2.80 > 10.77.2.10: ICMP 10.77.2.80 udp port 53 unreachable, length 89
+	IP (tos 0x0, ttl 64, id 50564, offset 0, flags [none], proto UDP (17), length 81)
+    10.77.2.10.46149 > 10.77.2.80.53: 829+ [1au] A? web.tfi.test. (53)
+2026-11-24 03:45:21.032209 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-24 03:45:21.032296 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-24 03:45:21.032309 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:45:21.032323 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at b6:85:89:14:89:39, length 28
+2026-11-24 03:46:31.860989 IP (tos 0x0, ttl 64, id 37975, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4137, seq 1, length 64
+2026-11-24 03:46:31.861123 IP (tos 0x0, ttl 64, id 8087, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4137, seq 1, length 64
+2026-11-24 03:46:32.069061 IP (tos 0x0, ttl 64, id 37995, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4137, seq 2, length 64
+2026-11-24 03:46:32.069171 IP (tos 0x0, ttl 64, id 8260, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4137, seq 2, length 64
+2026-11-24 03:46:32.271640 IP (tos 0x0, ttl 64, id 38014, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4137, seq 3, length 64
+2026-11-24 03:46:32.271749 IP (tos 0x0, ttl 64, id 8422, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4137, seq 3, length 64
+2026-11-24 03:46:37.321487 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-24 03:46:37.321537 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-24 03:46:37.321548 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:46:37.321558 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at b6:85:89:14:89:39, length 28
+2026-11-24 03:48:01.385037 IP (tos 0x0, ttl 64, id 41557, offset 0, flags [none], proto UDP (17), length 81)
+    10.77.2.10.51856 > 10.77.2.80.53: 12449+ [1au] A? web.tfi.test. (53)
+2026-11-24 03:48:01.385229 IP (tos 0xc0, ttl 64, id 20537, offset 0, flags [none], proto ICMP (1), length 109)
+    10.77.2.80 > 10.77.2.10: ICMP 10.77.2.80 udp port 53 unreachable, length 89
+	IP (tos 0x0, ttl 64, id 41557, offset 0, flags [none], proto UDP (17), length 81)
+    10.77.2.10.51856 > 10.77.2.80.53: 12449+ [1au] A? web.tfi.test. (53)
+2026-11-24 03:48:06.453320 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-24 03:48:06.453376 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-24 03:48:06.453387 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:48:06.453399 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at b6:85:89:14:89:39, length 28
+2026-11-24 03:49:04.814588 IP (tos 0x0, ttl 64, id 34532, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4138, seq 1, length 64
+2026-11-24 03:49:04.814673 IP (tos 0x0, ttl 64, id 10344, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4138, seq 1, length 64
+2026-11-24 03:49:05.019387 IP (tos 0x0, ttl 64, id 34640, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4138, seq 2, length 64
+2026-11-24 03:49:05.019484 IP (tos 0x0, ttl 64, id 10400, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4138, seq 2, length 64
+2026-11-24 03:49:05.232914 IP (tos 0x0, ttl 64, id 34676, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.77.2.10 > 10.77.2.80: ICMP echo request, id 4138, seq 3, length 64
+2026-11-24 03:49:05.232997 IP (tos 0x0, ttl 64, id 10459, offset 0, flags [none], proto ICMP (1), length 84)
+    10.77.2.80 > 10.77.2.10: ICMP echo reply, id 4138, seq 3, length 64
+2026-11-24 03:49:09.946690 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-24 03:49:09.946724 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-24 03:49:09.946737 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:49:09.946752 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at b6:85:89:14:89:39, length 28
+2026-11-24 03:50:21.017773 IP (tos 0x0, ttl 64, id 11642, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.56019 > 10.77.2.80.53: 4635+ A? web.tfi.test. (30)
+2026-11-24 03:50:21.018024 IP (tos 0xc0, ttl 64, id 5094, offset 0, flags [none], proto ICMP (1), length 86)
+    10.77.2.80 > 10.77.2.10: ICMP 10.77.2.80 udp port 53 unreachable, length 66
+	IP (tos 0x0, ttl 64, id 11642, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.56019 > 10.77.2.80.53: 4635+ A? web.tfi.test. (30)
+2026-11-24 03:50:21.018043 IP (tos 0x0, ttl 64, id 11643, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.56019 > 10.77.2.80.53: 47110+ AAAA? web.tfi.test. (30)
+2026-11-24 03:50:21.018049 IP (tos 0xc0, ttl 64, id 5095, offset 0, flags [none], proto ICMP (1), length 86)
+    10.77.2.80 > 10.77.2.10: ICMP 10.77.2.80 udp port 53 unreachable, length 66
+	IP (tos 0x0, ttl 64, id 11643, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.56019 > 10.77.2.80.53: 47110+ AAAA? web.tfi.test. (30)
+2026-11-24 03:50:26.228103 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-24 03:50:26.228283 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-24 03:50:26.228368 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 02:3d:e5:ce:07:bc, length 28
+2026-11-24 03:50:26.228428 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at b6:85:89:14:89:39, length 28

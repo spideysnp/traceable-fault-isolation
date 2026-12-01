@@ -1,0 +1,5 @@
+
+; <<>> DiG 9.16.48-Debian <<>> +time=2 +tries=1 web.tfi.test A
+;; global options: +cmd
+;; connection timed out; no servers could be reached
+

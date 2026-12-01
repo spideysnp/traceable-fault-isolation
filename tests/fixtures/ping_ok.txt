@@ -1,0 +1,8 @@
+PING web.tfi.test (10.77.2.80) 56(84) bytes of data.
+64 bytes from 10.77.2.80: icmp_seq=1 ttl=64 time=0.112 ms
+64 bytes from 10.77.2.80: icmp_seq=2 ttl=64 time=0.086 ms
+64 bytes from 10.77.2.80: icmp_seq=3 ttl=64 time=0.090 ms
+
+--- web.tfi.test ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 405ms
+rtt min/avg/max/mdev = 0.086/0.096/0.112/0.011 ms

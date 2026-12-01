@@ -1,0 +1,11 @@
+id	dir	truth	status	description
+s01	s01-no-fault	NO_FAULT	ran	Normal operation. No fault injected.
+s02	s02-svc-down	SVC_DOWN	ran	nginx stopped on web; the web host stays up.
+s03	s03-dns-stale-record	DNS_STALE_RECORD	ran	Resolver record for web.tfi.test points at 10.77.2.99, a dead address on the lab subnet.
+s04	s04-dns-resolver-down	DNS_RESOLVER_DOWN	ran	Resolver container paused: the kernel still answers ARP and ICMP, and dnsmasq does not answer queries.
+s05	s05-l3-client-no-route	L3_CLIENT_NO_ROUTE	ran	Client main routing table flushed.
+s06	s06-fw-drop-all	FW_DROP_ALL	ran	iptables on web drops every packet from the client address.
+s07	s07-unseen-icmp-admin-prohibited	UNDETERMINED	ran	Outside the label set: iptables on web rejects TCP port 80 with ICMP type 3 code 13; ICMP echo still works.
+s08	s08-svc-loopback-bind	SVC_LOOPBACK_BIND	ran	nginx bound to 127.0.0.1:80 instead of every address.
+s09	s09-dns-wrong-resolver	DNS_WRONG_RESOLVER	ran	Client resolv.conf points at the web host (10.77.2.80), which runs no DNS service.
+s10	s10-unseen-firewall-rst	UNDETERMINED	ran	Outside the label set: iptables on web answers TCP port 80 with a forged RST while nginx keeps listening.

@@ -1,0 +1,11 @@
+╭────────────────────────────────────────────── tfi skill check ──────────────────────────────────────────────╮
+│ path           skills/network-fault-isolation/SKILL.md                                                      │
+│ name           network-fault-isolation                                                                      │
+│ version        0.1                                                                                          │
+│ description    415 of 1024 characters                                                                       │
+│ license        MIT                                                                                          │
+│ compatibility  161 of 500 characters                                                                        │
+│ body           5007 characters, about 1252 tokens (budget 2000)                                             │
+│ sha256         1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3                             │
+│ validator      skills-ref 0.1.1: valid                                                                      │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

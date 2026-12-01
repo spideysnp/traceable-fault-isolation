@@ -1,0 +1,10 @@
+scenario s09
+ground truth DNS_WRONG_RESOLVER
+Client resolv.conf points at the web host (10.77.2.80), which runs no DNS service.
+injected at 2026-11-26T08:02:50Z
+
+$ docker exec tfi-client sh -c printf\ \'nameserver\ 10.77.2.80\\noptions\ timeout:2\ attempts:1\\n\'\ \>\ /etc/resolv.conf
+[exit 0]
+
+
+fault check: active at 2026-11-26T08:02:51Z

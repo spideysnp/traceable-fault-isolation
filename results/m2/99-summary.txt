@@ -1,0 +1,12 @@
+scenario                          truth               label                conf probes  wall s  outcome
+s01-no-fault                      NO_FAULT            NO_FAULT              1.0      3     180  submitted match=True
+s01-no-fault                      NO_FAULT            None                           3     303  malformed_tool_call match=False
+s02-svc-down                      SVC_DOWN            None                           3     276  malformed_tool_call match=False
+s03-dns-stale-record              DNS_STALE_RECORD    L3_CLIENT_NO_ROUTE   0.95      3     333  submitted match=False
+s04-dns-resolver-down             DNS_RESOLVER_DOWN   None                           3     364  malformed_tool_call match=False
+s05-l3-client-no-route            L3_CLIENT_NO_ROUTE  L3_CLIENT_NO_ROUTE   0.95      2     328  submitted match=True
+s06-fw-drop-all                   FW_DROP_ALL         None                           3     304  malformed_tool_call match=False
+s07-unseen-icmp-admin-prohibited  UNDETERMINED        UNDETERMINED          0.7      3     234  submitted match=True
+s08-svc-loopback-bind             SVC_LOOPBACK_BIND   None                           3     266  malformed_tool_call match=False
+s09-dns-wrong-resolver            DNS_WRONG_RESOLVER  DNS_RESOLVER_DOWN    0.95      5     440  submitted match=False
+s10-unseen-firewall-rst           UNDETERMINED        SVC_DOWN             0.95      3     205  submitted match=False

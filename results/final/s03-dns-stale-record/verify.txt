@@ -1,0 +1,21 @@
+verified at 2026-11-26T03:17:36Z
+
+$ docker exec tfi-resolver grep \^host-record /etc/dnsmasq.conf
+host-record=client.tfi.test,10.77.2.10
+host-record=resolver.tfi.test,10.77.2.53
+host-record=web.tfi.test,10.77.2.99
+[exit 0]
+
+$ docker network inspect tfi-lab_lab --format \{\{range\ .Containers\}\}\{\{.Name\}\}\ \{\{.IPv4Address\}\}\{\{println\}\}\{\{end\}\}
+tfi-resolver 10.77.2.53/24
+tfi-web 10.77.2.80/24
+tfi-client 10.77.2.10/24
+
+[exit 0]
+
+$ docker exec tfi-client ip neigh show
+10.77.2.99 dev eth0 FAILED 
+10.77.2.53 dev eth0 lladdr fe:9d:0a:b1:2d:50 STALE 
+10.77.2.80 dev eth0 lladdr fa:af:e7:bf:29:69 STALE 
+[exit 0]
+

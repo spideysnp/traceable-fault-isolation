@@ -1,0 +1,148 @@
+{
+  "id": "P01",
+  "tool": "wire",
+  "vantage": "client",
+  "container": "tfi-client",
+  "args": {
+    "url": "http://web.tfi.test/"
+  },
+  "argv": [
+    "curl",
+    "-sSv",
+    "-g",
+    "-o",
+    "/dev/null",
+    "--noproxy",
+    "*",
+    "--connect-timeout",
+    "5",
+    "--max-time",
+    "10",
+    "-w",
+    "%{json}",
+    "http://web.tfi.test/"
+  ],
+  "command": "docker run --rm --init --name tfi-wire-38244484 --network container:tfi-client --cap-add NET_RAW --cap-add NET_ADMIN tfi-lab/injector:0.1 tcpdump -i eth0 -nn -U -s 512 -w - & docker exec tfi-client curl -sSv -g -o /dev/null --noproxy '*' --connect-timeout 5 --max-time 10 -w '%{json}' http://web.tfi.test/",
+  "started_at": "2026-11-29T09:40:35.872Z",
+  "duration_ms": 114.3,
+  "exit_code": 0,
+  "stdout": "      0.0 ms  ARP who-has 10.77.2.53 tell 10.77.2.10\n      0.2 ms  ARP who-has 10.77.2.53 tell 10.77.2.10\n      0.3 ms  ARP 10.77.2.53 is-at 5e:e8:48:1c:e3:12\n      0.3 ms  DNS 10.77.2.10:47684 > 10.77.2.53:53 id 17018 query A web.tfi.test.\n      0.5 ms  DNS 10.77.2.10:47684 > 10.77.2.53:53 id 35192 query AAAA web.tfi.test.\n      1.1 ms  DNS 10.77.2.53:53 > 10.77.2.10:47684 id 17018 response NOERROR A web.tfi.test. A 10.77.2.80\n      1.3 ms  DNS 10.77.2.53:53 > 10.77.2.10:47684 id 35192 response NOERROR AAAA web.tfi.test. no answers\n      1.6 ms  ARP who-has 10.77.2.80 tell 10.77.2.10\n      1.6 ms  ARP who-has 10.77.2.80 tell 10.77.2.10\n      1.7 ms  ARP 10.77.2.80 is-at da:95:9b:d3:26:0c\n      1.7 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [S] win 64240 ttl 64\n      1.9 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [S.] win 65160 ttl 64\n      1.9 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64\n      2.1 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [P.] win 63 ttl 64 len 76\n      2.1 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [.] win 64 ttl 64\n      4.5 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [P.] win 64 ttl 64 HTTP/1.1 200 OK\n      4.5 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64\n      4.9 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [P.] win 64 ttl 64 len 446\n      4.9 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64\n      6.0 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [F.] win 63 ttl 64\n      6.0 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [F.] win 64 ttl 64\n      6.0 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64",
+  "stderr": "tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 512 bytes\n22 packets captured\n22 packets received by filter\n0 packets dropped by kernel\n* Host web.tfi.test:80 was resolved.\n* IPv6: (none)\n* IPv4: 10.77.2.80\n*   Trying 10.77.2.80:80...\n* Connected to web.tfi.test (10.77.2.80) port 80\n* using HTTP/1.x\n> GET / HTTP/1.1\n> Host: web.tfi.test\n> User-Agent: curl/8.14.1\n> Accept: */*\n> \n* Request completely sent off\n< HTTP/1.1 200 OK\n< Server: nginx/1.28.3\n< Date: Sun, 29 Nov 2026 09:40:36 GMT\n< Content-Type: text/html\n< Content-Length: 615\n< Last-Modified: Tue, 24 Mar 2026 19:45:11 GMT\n< Connection: keep-alive\n< ETag: \"69c2e9c7-267\"\n< Accept-Ranges: bytes\n< \n{ [615 bytes data]\n* Connection #0 to host web.tfi.test left intact",
+  "parsed": {
+    "client": "10.77.2.10",
+    "packets": 22,
+    "packets_from_client": 13,
+    "dns": [
+      {
+        "server": "10.77.2.53",
+        "name": "web.tfi.test.",
+        "type": "A",
+        "server_is_lab_resolver": true,
+        "outcome": "answered",
+        "rcode": "NOERROR",
+        "answers": [
+          "10.77.2.80"
+        ],
+        "rtt_ms": 0.828
+      },
+      {
+        "server": "10.77.2.53",
+        "name": "web.tfi.test.",
+        "type": "AAAA",
+        "server_is_lab_resolver": true,
+        "outcome": "answered",
+        "rcode": "NOERROR",
+        "answers": [],
+        "rtt_ms": 0.836
+      }
+    ],
+    "addresses": [
+      "10.77.2.80"
+    ],
+    "arp": {
+      "10.77.2.80": {
+        "state": "resolved",
+        "requests": 2,
+        "mac": "da:95:9b:d3:26:0c"
+      },
+      "10.77.2.53": {
+        "state": "resolved",
+        "requests": 2,
+        "mac": "5e:e8:48:1c:e3:12"
+      }
+    },
+    "tcp": [
+      {
+        "dst": "10.77.2.80:80",
+        "syn_sent": 1,
+        "response": "syn_ack",
+        "rtt_ms": 0.201,
+        "http_status": 200
+      }
+    ],
+    "icmp_echo": {},
+    "other_icmp_errors": [],
+    "verdict": "http_response",
+    "meaning": "The TCP handshake completed and the server returned an HTTP response.",
+    "curl": {
+      "outcome": "connected",
+      "http_code": 200,
+      "remote_ip": "10.77.2.80",
+      "total_ms": 5.624
+    },
+    "interface": "eth0"
+  },
+  "summary": "verdict http_response: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: resolved; ARP for 10.77.2.53: resolved; TCP 10.77.2.80:80: SYN-ACK in 0.2 ms, HTTP 200",
+  "attachments": {
+    "pcap_b64": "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",
+    "pcap_bytes": 2500,
+    "capture_argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--init",
+      "--name",
+      "tfi-wire-38244484",
+      "--network",
+      "container:tfi-client",
+      "--cap-add",
+      "NET_RAW",
+      "--cap-add",
+      "NET_ADMIN",
+      "tfi-lab/injector:0.1",
+      "tcpdump",
+      "-i",
+      "eth0",
+      "-nn",
+      "-U",
+      "-s",
+      "512",
+      "-w",
+      "-"
+    ],
+    "key_lines": [
+      "      0.0 ms  ARP who-has 10.77.2.53 tell 10.77.2.10",
+      "      0.2 ms  ARP who-has 10.77.2.53 tell 10.77.2.10",
+      "      0.3 ms  ARP 10.77.2.53 is-at 5e:e8:48:1c:e3:12",
+      "      0.3 ms  DNS 10.77.2.10:47684 > 10.77.2.53:53 id 17018 query A web.tfi.test.",
+      "      0.5 ms  DNS 10.77.2.10:47684 > 10.77.2.53:53 id 35192 query AAAA web.tfi.test.",
+      "      1.1 ms  DNS 10.77.2.53:53 > 10.77.2.10:47684 id 17018 response NOERROR A web.tfi.test. A 10.77.2.80",
+      "      1.3 ms  DNS 10.77.2.53:53 > 10.77.2.10:47684 id 35192 response NOERROR AAAA web.tfi.test. no answers",
+      "      1.6 ms  ARP who-has 10.77.2.80 tell 10.77.2.10",
+      "      1.6 ms  ARP who-has 10.77.2.80 tell 10.77.2.10",
+      "      1.7 ms  ARP 10.77.2.80 is-at da:95:9b:d3:26:0c",
+      "      1.7 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [S] win 64240 ttl 64",
+      "      1.9 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [S.] win 65160 ttl 64",
+      "      1.9 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64",
+      "      2.1 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [P.] win 63 ttl 64 len 76",
+      "      2.1 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [.] win 64 ttl 64",
+      "      4.5 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [P.] win 64 ttl 64 HTTP/1.1 200 OK",
+      "      4.5 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64",
+      "      4.9 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [P.] win 64 ttl 64 len 446",
+      "      4.9 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64",
+      "      6.0 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [F.] win 63 ttl 64",
+      "      6.0 ms  TCP 10.77.2.80:80 > 10.77.2.10:36722 [F.] win 64 ttl 64",
+      "      6.0 ms  TCP 10.77.2.10:36722 > 10.77.2.80:80 [.] win 63 ttl 64"
+    ]
+  }
+}

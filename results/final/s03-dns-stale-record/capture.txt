@@ -1,0 +1,40 @@
+2026-11-26 02:52:19.671737 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.53 tell 10.77.2.53, length 28
+reading from file -, link-type EN10MB (Ethernet), snapshot length 256
+2026-11-26 02:52:22.582899 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.80 tell 10.77.2.10, length 28
+2026-11-26 02:52:22.583375 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.80, length 28
+2026-11-26 02:52:22.583478 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 8a:34:bb:47:0b:a4, length 28
+2026-11-26 02:52:22.583536 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.80 is-at fa:af:e7:bf:29:69, length 28
+2026-11-26 02:52:23.098366 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.53 tell 10.77.2.10, length 28
+2026-11-26 02:52:23.098602 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.53 is-at fe:9d:0a:b1:2d:50, length 28
+2026-11-26 03:00:42.159507 IP (tos 0x0, ttl 64, id 55789, offset 0, flags [none], proto UDP (17), length 81)
+    10.77.2.10.34535 > 10.77.2.53.53: 577+ [1au] A? web.tfi.test. (53)
+2026-11-26 03:00:42.160167 IP (tos 0x0, ttl 64, id 22936, offset 0, flags [DF], proto UDP (17), length 85)
+    10.77.2.53.53 > 10.77.2.10.34535: 577* 1/0/1 web.tfi.test. A 10.77.2.99 (57)
+2026-11-26 03:00:47.619112 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.53 tell 10.77.2.10, length 28
+2026-11-26 03:00:47.619190 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.53 is-at fe:9d:0a:b1:2d:50, length 28
+2026-11-26 03:00:47.619646 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.53, length 28
+2026-11-26 03:00:47.619663 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 8a:34:bb:47:0b:a4, length 28
+2026-11-26 03:06:31.422641 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:06:31.423107 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:06:32.476309 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:06:32.476422 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:06:33.502256 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:06:33.502353 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:33.868959 IP (tos 0x0, ttl 64, id 36595, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.49861 > 10.77.2.53.53: 59203+ A? web.tfi.test. (30)
+2026-11-26 03:09:33.869061 IP (tos 0x0, ttl 64, id 36596, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.10.49861 > 10.77.2.53.53: 1858+ AAAA? web.tfi.test. (30)
+2026-11-26 03:09:33.869254 IP (tos 0x0, ttl 64, id 25724, offset 0, flags [DF], proto UDP (17), length 74)
+    10.77.2.53.53 > 10.77.2.10.49861: 59203* 1/0/0 web.tfi.test. A 10.77.2.99 (46)
+2026-11-26 03:09:33.869294 IP (tos 0x0, ttl 64, id 25725, offset 0, flags [DF], proto UDP (17), length 58)
+    10.77.2.53.53 > 10.77.2.10.49861: 1858 0/0/0 (30)
+2026-11-26 03:09:33.869756 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:33.869772 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:34.918552 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:34.918639 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:35.937763 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:35.937848 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.99 tell 10.77.2.10, length 28
+2026-11-26 03:09:39.137874 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.53 tell 10.77.2.10, length 28
+2026-11-26 03:09:39.137910 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.77.2.10 tell 10.77.2.53, length 28
+2026-11-26 03:09:39.137980 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.10 is-at 8a:34:bb:47:0b:a4, length 28
+2026-11-26 03:09:39.138012 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.77.2.53 is-at fe:9d:0a:b1:2d:50, length 28

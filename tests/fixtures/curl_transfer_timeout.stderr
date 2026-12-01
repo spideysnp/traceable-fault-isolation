@@ -1,0 +1,10 @@
+*   Trying 127.0.0.1:8098...
+* Connected to 127.0.0.1 (127.0.0.1) port 8098
+> GET / HTTP/1.1
+> Host: 127.0.0.1:8098
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+* Operation timed out after 3002 milliseconds with 0 bytes received
+* Closing connection
+curl: (28) Operation timed out after 3002 milliseconds with 0 bytes received

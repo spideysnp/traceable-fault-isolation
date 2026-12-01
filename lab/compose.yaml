@@ -1,0 +1,54 @@
+# TFI lab, Milestone 1 stack: client, resolver, and web on one internal network.
+#
+#   tfi-client    10.77.2.10   probe vantage: dig, ping, curl
+#   tfi-resolver  10.77.2.53   dnsmasq, authoritative for tfi.test
+#   tfi-web       10.77.2.80   nginx on port 80
+#
+# Containers on an internal network do not have a route outside the lab. The
+# internal setting enforces the authorization boundary in configuration. Fixed
+# addresses keep probe records comparable across runs.
+name: tfi-lab
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.2.0/24
+
+services:
+  resolver:
+    build: ./resolver
+    image: tfi-lab/resolver:0.1
+    container_name: tfi-resolver
+    hostname: resolver
+    init: true # tini as PID 1 forwards signals, so `docker compose down` stops quickly
+    cap_add: [NET_ADMIN] # fault injection on the resolver needs iptables and ip
+    networks:
+      lab:
+        ipv4_address: 10.77.2.53
+
+  web:
+    image: nginx:1.28-alpine
+    container_name: tfi-web
+    hostname: web
+    init: true
+    # nginx runs as a daemon and sleep keeps the container alive, so
+    # `nginx -s stop` closes port 80 while the host keeps answering ping.
+    entrypoint: ["sh", "-c", "nginx && exec sleep infinity"]
+    cap_add: [NET_ADMIN]
+    networks:
+      lab:
+        ipv4_address: 10.77.2.80
+
+  client:
+    build: ./client
+    image: tfi-lab/client:0.1
+    container_name: tfi-client
+    hostname: client
+    init: true
+    cap_add: [NET_ADMIN, NET_RAW] # NET_RAW for ping; NET_ADMIN for route faults later
+    depends_on: [resolver, web]
+    networks:
+      lab:
+        ipv4_address: 10.77.2.10

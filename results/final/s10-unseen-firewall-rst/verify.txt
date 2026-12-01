@@ -1,0 +1,15 @@
+verified at 2026-11-29T09:56:23Z
+
+$ docker run --rm --network container:tfi-web --cap-add NET_ADMIN --cap-add NET_RAW tfi-lab/injector:0.1 iptables -L INPUT -n -v --line-numbers
+Chain INPUT (policy ACCEPT 41 packets, 2689 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        2   120 REJECT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80 reject-with tcp-reset
+[exit 0]
+
+$ docker exec tfi-web netstat -ltn
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.11:38375        0.0.0.0:*               LISTEN      
+[exit 0]
+

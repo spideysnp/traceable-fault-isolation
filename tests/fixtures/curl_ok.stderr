@@ -1,0 +1,16 @@
+*   Trying 127.0.0.1:8099...
+* Connected to 127.0.0.1 (127.0.0.1) port 8099
+> GET / HTTP/1.1
+> Host: 127.0.0.1:8099
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.18
+< Date: Sun, 08 Nov 2026 00:29:39 GMT
+< Content-type: text/html; charset=utf-8
+< Content-Length: 330
+< 
+{ [330 bytes data]
+* Closing connection

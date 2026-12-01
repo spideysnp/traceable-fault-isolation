@@ -1,0 +1,31 @@
+verified at 2026-11-29T09:47:03Z
+
+$ docker exec tfi-client cat /etc/resolv.conf
+nameserver 10.77.2.80
+options timeout:2 attempts:1
+[exit 0]
+
+$ docker exec tfi-client dig +time=2 +tries=1 @10.77.2.53 web.tfi.test
+
+; <<>> DiG 9.20.30-1~deb13u1-Debian <<>> +time=2 +tries=1 @10.77.2.53 web.tfi.test
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12091
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;web.tfi.test.			IN	A
+
+;; ANSWER SECTION:
+web.tfi.test.		0	IN	A	10.77.2.80
+
+;; Query time: 0 msec
+;; SERVER: 10.77.2.53#53(10.77.2.53) (UDP)
+;; WHEN: Sun Nov 29 09:47:03 UTC 2026
+;; MSG SIZE  rcvd: 57
+
+[exit 0]
+

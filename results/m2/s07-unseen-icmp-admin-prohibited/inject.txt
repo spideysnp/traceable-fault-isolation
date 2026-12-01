@@ -1,0 +1,8 @@
+scenario s07
+ground truth UNDETERMINED
+Outside the label set: iptables on web rejects TCP port 80 with ICMP type 3 code 13; ICMP echo still works.
+injected at 2026-11-24T03:35:37Z
+
+$ docker run --rm --network container:tfi-web --cap-add NET_ADMIN --cap-add NET_RAW tfi-lab/injector:0.1 iptables -I INPUT -p tcp --dport 80 -j REJECT --reject-with icmp-admin-prohibited
+[exit 0]
+

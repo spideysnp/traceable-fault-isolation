@@ -1,0 +1,8 @@
+verified at 2026-11-26T05:30:52Z
+
+$ docker exec tfi-client ip route show
+[exit 0]
+
+baseline routes saved before the injection:
+10.77.2.0/24 dev eth0 proto kernel scope link src 10.77.2.10 
+

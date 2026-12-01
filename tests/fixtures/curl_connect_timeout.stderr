@@ -1,0 +1,5 @@
+*   Trying 127.0.0.1:8097...
+* ipv4 connect timeout after 2000ms, move on!
+* Failed to connect to 127.0.0.1 port 8097 after 2002 ms: Timeout was reached
+* Closing connection
+curl: (28) Failed to connect to 127.0.0.1 port 8097 after 2002 ms: Timeout was reached

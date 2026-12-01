@@ -1,0 +1,10 @@
+# Normalize line endings; shell scripts must stay LF for the Linux containers
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Binary fixtures
+*.pcap binary
+*.png binary
+
+# Published evidence: keep bytes exact, collapse diffs, keep out of language stats
+results/** -text linguist-generated=true

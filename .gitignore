@@ -1,0 +1,23 @@
+# Python and uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Run output: run records, console exports, packet captures
+runs/
+
+# Editors
+.idea/
+.vscode/
+
+# macOS
+.DS_Store

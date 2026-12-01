@@ -1,0 +1,6 @@
+;; UDP setup with 10.77.1.53#53(10.77.1.53) for web.tfi.test failed: network unreachable.
+
+; <<>> DiG 9.20.11-4-Debian <<>> +time=2 +tries=1 web.tfi.test A
+;; global options: +cmd
+;; no servers could be reached
+

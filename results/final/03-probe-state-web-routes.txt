@@ -1,0 +1,27 @@
+╭───────────────────────────────────────────────────── tfi probe ──────────────────────────────────────────────────────╮
+│ P01 host_state web routes                                                                                            │
+│ web routes: 1 entries; route to client 10.77.2.10: 10.77.2.0/24                                                      │
+│ $ docker exec tfi-web netstat -rn                                                                                    │
+│ parsed                                                                                                               │
+│ {                                                                                                                    │
+│   "outcome": "listed",                                                                                               │
+│   "routes": [                                                                                                        │
+│     {                                                                                                                │
+│       "prefix": "10.77.2.0/24",                                                                                      │
+│       "via": null,                                                                                                   │
+│       "dev": "eth0"                                                                                                  │
+│     }                                                                                                                │
+│   ],                                                                                                                 │
+│   "exit_code": 0,                                                                                                    │
+│   "route_to": {                                                                                                      │
+│     "client": {                                                                                                      │
+│       "address": "10.77.2.10",                                                                                       │
+│       "route": "10.77.2.0/24"                                                                                        │
+│     }                                                                                                                │
+│   }                                                                                                                  │
+│ }                                                                                                                    │
+│ raw output                                                                                                           │
+│ Kernel IP routing table                                                                                              │
+│ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface                                       │
+│ 10.77.2.0       0.0.0.0         255.255.255.0   U         0 0          0 eth0                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

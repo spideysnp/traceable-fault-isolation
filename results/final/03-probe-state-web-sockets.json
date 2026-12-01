@@ -1,0 +1,44 @@
+{
+  "id": "P01",
+  "tool": "host_state",
+  "vantage": "web",
+  "container": "tfi-web",
+  "args": {
+    "host": "web",
+    "view": "sockets"
+  },
+  "argv": [
+    "netstat",
+    "-ltn"
+  ],
+  "command": "docker exec tfi-web netstat -ltn",
+  "started_at": "2026-11-29T09:40:37.598Z",
+  "duration_ms": 54.4,
+  "exit_code": 0,
+  "stdout": "Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      \ntcp        0      0 127.0.0.11:38375        0.0.0.0:*               LISTEN      \n",
+  "stderr": "",
+  "parsed": {
+    "outcome": "listed",
+    "listeners": [
+      {
+        "address": "0.0.0.0",
+        "port": 80,
+        "scope": "all_addresses"
+      },
+      {
+        "address": "127.0.0.11",
+        "port": 38375,
+        "scope": "loopback_only"
+      }
+    ],
+    "exit_code": 0,
+    "port": 80,
+    "port_state": "all_addresses",
+    "other_service_listeners": [],
+    "docker_dns_listeners": [
+      "127.0.0.11:38375"
+    ]
+  },
+  "summary": "web sockets: a socket listens on port 80 on every address; other service listeners: none; Docker embedded DNS on 127.0.0.11:38375",
+  "attachments": null
+}

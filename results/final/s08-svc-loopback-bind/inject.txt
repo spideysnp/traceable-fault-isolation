@@ -1,0 +1,42 @@
+scenario s08
+ground truth SVC_LOOPBACK_BIND
+nginx bound to 127.0.0.1:80 instead of every address.
+injected at 2026-11-26T07:27:59Z
+
+$ docker exec tfi-web sed -E -i -e s/\^\(\[\[:space:\]\]\*\)listen\[\[:space:\]\]+80\;/\\1listen\ 127.0.0.1:80\;/ -e /listen\[\[:space:\]\]+\\\[::\\\]:80\;/d /etc/nginx/conf.d/default.conf
+[exit 0]
+
+$ docker exec tfi-web grep -n listen /etc/nginx/conf.d/default.conf
+2:    listen 127.0.0.1:80;
+21:    # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+27:    # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+[exit 0]
+
+$ docker exec tfi-web nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[exit 0]
+
+$ docker exec tfi-web nginx -s stop
+2026/11/26 07:27:59 [notice] 390#390: signal process started
+[exit 0]
+
+$ docker exec tfi-web nginx
+2026/11/26 07:28:01 [notice] 396#396: using the "epoll" event method
+2026/11/26 07:28:01 [notice] 396#396: nginx/1.28.3
+2026/11/26 07:28:01 [notice] 396#396: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026/11/26 07:28:01 [notice] 396#396: OS: Linux 7.0.14-linuxkit
+2026/11/26 07:28:01 [notice] 396#396: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026/11/26 07:28:01 [notice] 402#402: start worker processes
+2026/11/26 07:28:01 [notice] 402#402: start worker process 403
+2026/11/26 07:28:01 [notice] 402#402: start worker process 404
+2026/11/26 07:28:01 [notice] 402#402: start worker process 405
+2026/11/26 07:28:01 [notice] 402#402: start worker process 406
+2026/11/26 07:28:01 [notice] 402#402: start worker process 407
+2026/11/26 07:28:01 [notice] 402#402: start worker process 408
+2026/11/26 07:28:01 [notice] 402#402: start worker process 409
+2026/11/26 07:28:01 [notice] 402#402: start worker process 410
+[exit 0]
+
+
+fault check: active at 2026-11-26T07:28:04Z

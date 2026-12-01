@@ -1,0 +1,8 @@
+scenario s01
+ground truth NO_FAULT
+Normal operation. No fault injected.
+injected at 2026-11-26T00:01:44Z
+
+no injection
+
+fault check: active at 2026-11-26T00:01:45Z

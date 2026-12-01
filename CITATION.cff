@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it using the metadata from this file."
+type: software
+title: "Traceable Fault Isolation: Evidence Constrained Network Fault Diagnosis with a Small Local Language Model"
+abstract: >-
+  Traceable Fault Isolation measures how well a small local language model
+  diagnoses injected network faults. A Python agent probes a Docker lab with
+  dig, ping, curl, a custom packet capture tool, and a read only host view.
+  Every diagnosis cites the probe results behind the label, and fault
+  injection supplies ground truth.
+authors:
+  - name: "Traceable Fault Isolation contributors"
+repository-code: "https://github.com/spideysnp/traceable-fault-isolation"
+license: MIT
+version: 0.2.0
+keywords:
+  - network diagnosis
+  - fault isolation
+  - fault injection
+  - agent skills
+  - local language models
+  - ollama
+  - docker

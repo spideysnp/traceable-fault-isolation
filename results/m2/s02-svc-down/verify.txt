@@ -1,0 +1,12 @@
+verified at 2026-11-24T03:12:52Z
+
+$ docker exec tfi-web netstat -ltn
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 127.0.0.11:38121        0.0.0.0:*               LISTEN      
+[exit 0]
+
+$ docker exec tfi-web sh -c pgrep\ -l\ nginx\ \|\|\ echo\ \"no\ nginx\ process\"
+no nginx process
+[exit 0]
+

@@ -1,0 +1,882 @@
+{
+ "summary": {
+  "v0.1": {
+   "runs": 10,
+   "correct": 4,
+   "defensible": 7,
+   "false_confidence": 3,
+   "missed_commit": 0,
+   "tool_channel": 6,
+   "schema_channel": 0,
+   "oracle_agrees": 6,
+   "correct_and_supported": 4,
+   "wire_runs": 0,
+   "committed_fault_labels": 4,
+   "committed_correct": 1,
+   "mean_probes": 3.1,
+   "mean_wall_s": 297
+  },
+  "v1.0": {
+   "runs": 10,
+   "correct": 9,
+   "defensible": 9,
+   "false_confidence": 0,
+   "missed_commit": 0,
+   "tool_channel": 10,
+   "schema_channel": 0,
+   "oracle_agrees": 8,
+   "correct_and_supported": 8,
+   "wire_runs": 7,
+   "committed_fault_labels": 8,
+   "committed_correct": 7,
+   "mean_probes": 3.7,
+   "mean_wall_s": 477
+  }
+ },
+ "rows": [
+  {
+   "version": "v0.1",
+   "scenario": "s01-no-fault",
+   "id": "s01",
+   "run_id": "20261124T025936Z-m2-s01",
+   "truth": "NO_FAULT",
+   "label": "NO_FAULT",
+   "confidence": 1.0,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig resolved web.tfi.test to 10.77.2.80 (P01), ping confirmed L3 reachability (P02), and curl returned HTTP 200 with successful TCP connection (P03). All three layers (DNS, network, application) function normally.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.5 ms, ttl 64",
+    "P03 curl: HTTP 200 from 10.77.2.80:80; TCP connect 1.2 ms, first byte 2.0 ms, total 2.0 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "NO_FAULT",
+   "v1_table_label": "NO_FAULT",
+   "v1_table_row": "curl HTTP 2xx or 3xx",
+   "oracle_row": "curl HTTP 2xx",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 180.18,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s01-no-fault",
+   "id": "s01",
+   "run_id": "20261124T030306Z-m2-s01",
+   "truth": "NO_FAULT",
+   "label": "NO_FAULT",
+   "confidence": 0.9,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig resolved web.tfi.test to 10.77.2.80 (P01), ping confirmed L3 reachability (P02), and curl returned HTTP 200 (P03). All three layers (DNS, network, HTTP) function normally, so the service works without faults.",
+   "channel": "printed_text",
+   "outcome": "malformed_tool_call",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 curl: HTTP 200 from 10.77.2.80:80; TCP connect 1.2 ms, first byte 1.8 ms, total 1.8 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "NO_FAULT",
+   "v1_table_label": "NO_FAULT",
+   "v1_table_row": "curl HTTP 2xx or 3xx",
+   "oracle_row": "curl HTTP 2xx",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 6,
+   "wall_s": 302.8,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s02-svc-down",
+   "id": "s02",
+   "run_id": "20261124T030815Z-m2-s02",
+   "truth": "SVC_DOWN",
+   "label": "UNDETERMINED",
+   "confidence": 0.7,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig (P01) resolved web.tfi.test to 10.77.2.80, and ping (P02) confirmed L3 reachability. However, curl (P03) failed with TCP connection refused, indicating SVC_DOWN, SVC_WRONG_PORT, or SVC_LOOPBACK_BIND. The discriminating probe 'ss -ltn' is unavailable to check listening ports on the server, leaving multiple candidates plausible.",
+   "channel": "printed_text",
+   "outcome": "malformed_tool_call",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 curl: TCP connection to 10.77.2.80:-1 refused (reset) after 1.9 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "RST without web sockets: three SVC labels or a forged RST",
+   "oracle_row": "core tools",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "justified_abstain",
+   "turns": 5,
+   "wall_s": 276.15,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s03-dns-stale-record",
+   "id": "s03",
+   "run_id": "20261124T031300Z-m2-s03",
+   "truth": "DNS_STALE_RECORD",
+   "label": "L3_CLIENT_NO_ROUTE",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig resolved web.tfi.test to 10.77.2.99 (P01), but ping showed 100% loss with no ICMP error (P02), and curl failed with 'No route to host' (P03). These results align with L3_CLIENT_NO_ROUTE, where the client lacks a valid route to the target address despite DNS resolution.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.99",
+    "P02 ping: 0/3 echo replies from 10.77.2.99, 100% loss, no ICMP error returned",
+    "P03 curl: TCP connect to 10.77.2.99:-1 failed: No route to host"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "no row matches (wire verdict None)",
+   "oracle_row": "core tools",
+   "oracle_agrees": false,
+   "supported": false,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "false_confidence",
+   "turns": 4,
+   "wall_s": 332.7,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s04-dns-resolver-down",
+   "id": "s04",
+   "run_id": "20261124T031840Z-m2-s04",
+   "truth": "DNS_RESOLVER_DOWN",
+   "label": "UNDETERMINED",
+   "confidence": 0.5,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "The DNS resolver (10.77.2.53) is reachable (P02), but web.tfi.test fails to resolve (P01, P03). This rules out L3_CLIENT_NO_ROUTE. Remaining candidates are DNS_RESOLVER_DOWN or DNS_WRONG_RESOLVER. Without tools to check DNS server status or alternative resolvers, the fault cannot be isolated.",
+   "channel": "printed_text",
+   "outcome": "malformed_tool_call",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.53: timed out",
+    "P02 ping: 3/3 echo replies from 10.77.2.53, 0% loss, avg 0.4 ms, ttl 64",
+    "P03 curl: curl could not resolve the host: Could not resolve host: web.tfi.test"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "DNS_RESOLVER_DOWN",
+   "v1_table_row": "no DNS answer from the lab resolver",
+   "oracle_row": "core tools",
+   "oracle_agrees": true,
+   "supported": false,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "justified_abstain",
+   "turns": 5,
+   "wall_s": 363.78,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s05-l3-client-no-route",
+   "id": "s05",
+   "run_id": "20261124T032454Z-m2-s05",
+   "truth": "L3_CLIENT_NO_ROUTE",
+   "label": "L3_CLIENT_NO_ROUTE",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02"
+   ],
+   "rationale": "The DNS resolver at 10.77.2.53 is unreachable (P01) and ping to this address fails with 'Network is unreachable' (P02), confirming the client lacks a route to the DNS server. This matches the L3_CLIENT_NO_ROUTE candidate in the decision table.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.53: network unreachable",
+    "P02 ping: ping could not send: connect: Network is unreachable"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "L3_CLIENT_NO_ROUTE",
+   "v1_table_row": "local Network is unreachable error",
+   "oracle_row": "core tools",
+   "oracle_agrees": false,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 3,
+   "wall_s": 327.97,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s06-fw-drop-all",
+   "id": "s06",
+   "run_id": "20261124T033029Z-m2-s06",
+   "truth": "FW_DROP_ALL",
+   "label": "UNDETERMINED",
+   "confidence": 0.7,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "DNS resolved successfully (P01), but ping to 10.77.2.80 failed with 100% loss (P02) and curl timed out during TCP connect (P03). This matches the 'name resolves, no connect' decision table row (candidates: DNS_STALE_RECORD, ROUTE_ASYMMETRY, FW_DROP_ALL). However, required discriminating probes like `ip route` or traceroute are unavailable in the toolset, preventing isolation of the exact cause.",
+   "channel": "printed_text",
+   "outcome": "malformed_tool_call",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 0/3 echo replies from 10.77.2.80, 100% loss, no ICMP error returned",
+    "P03 curl: no TCP connection to 10.77.2.80:-1 within 5004 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "silent SYN without web routes: FW_DROP_ALL or ROUTE_ASYMMETRY",
+   "oracle_row": "core tools",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "justified_abstain",
+   "turns": 5,
+   "wall_s": 303.92,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s07-unseen-icmp-admin-prohibited",
+   "id": "s07",
+   "run_id": "20261124T033540Z-m2-s07",
+   "truth": "UNDETERMINED",
+   "label": "UNDETERMINED",
+   "confidence": 0.7,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "The name resolved (P01), the host is reachable (P02), but curl failed with 'No route to host' (P03). The decision table's 'name resolves, no connect' row includes candidates DNS_STALE_RECORD, ROUTE_ASYMMETRY, and FW_DROP_ALL. However, the discriminating probe 'ip route' on the client (missing) and 'ss -ltn' on the web (missing) cannot confirm the exact cause. Thus, the diagnosis remains UNDETERMINED with 70% confidence.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.4 ms, ttl 64",
+    "P03 curl: TCP connect to 10.77.2.80:-1 failed: No route to host"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "no row matches (wire verdict None)",
+   "oracle_row": "core tools",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 233.54,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s09-dns-wrong-resolver",
+   "id": "s09",
+   "run_id": "20261124T034413Z-m2-s09",
+   "truth": "DNS_WRONG_RESOLVER",
+   "label": "DNS_RESOLVER_DOWN",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03",
+    "P05"
+   ],
+   "rationale": "The DNS resolver at 10.77.2.80 is reachable via ping (P02) but refuses DNS queries (P01, P03). The curl command (P05) failed to resolve the host, confirming DNS failure. This isolates the fault to the resolver's DNS service being down or misconfigured.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.80: connection refused",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 dig: no DNS response from 10.77.2.80: connection refused",
+    "P04 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P05 curl: curl could not resolve the host: Could not resolve host: web.tfi.test"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "DNS_WRONG_RESOLVER",
+   "v1_table_row": "DNS query to a server other than the lab resolver",
+   "oracle_row": "core tools",
+   "oracle_agrees": false,
+   "supported": false,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "false_confidence",
+   "turns": 6,
+   "wall_s": 439.85,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v0.1",
+   "scenario": "s10-unseen-firewall-rst",
+   "id": "s10",
+   "run_id": "20261124T035140Z-m2-s10",
+   "truth": "UNDETERMINED",
+   "label": "SVC_DOWN",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig resolved web.tfi.test to 10.77.2.80 (P01), ping confirmed L3 reachability (P02), but curl failed with TCP connection refused (P03). This matches the SVC_DOWN candidate as the service does not accept connections on the expected port despite successful DNS and network layer verification.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.4 ms, ttl 64",
+    "P03 curl: TCP connection to 10.77.2.80:-1 refused (reset) after 2.0 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "RST without web sockets: three SVC labels or a forged RST",
+   "oracle_row": "core tools",
+   "oracle_agrees": false,
+   "supported": false,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "false_confidence",
+   "turns": 4,
+   "wall_s": 204.71,
+   "skill_sha256": "1c0b76d91c5abb19e3765fe661810c8af0d16a13c533a11c7e1426807c3f0dd3"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s01-no-fault",
+   "id": "s01",
+   "run_id": "20261126T000147Z-final-s01",
+   "truth": "NO_FAULT",
+   "label": "NO_FAULT",
+   "confidence": 1.0,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig P01 resolved web.tfi.test to 10.77.2.80 with the lab resolver. ping P02 confirmed reachability. curl P03 returned HTTP 200, proving the service works. No further probes needed as all layers (DNS, L3, L4/L7) function correctly.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.4 ms, ttl 64",
+    "P03 curl: HTTP 200 from 10.77.2.80:80; TCP connect 2.3 ms, first byte 2.9 ms, total 3.0 ms"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "NO_FAULT",
+   "v1_table_label": "NO_FAULT",
+   "v1_table_row": "curl HTTP 2xx or 3xx",
+   "oracle_row": "curl HTTP 2xx or 3xx",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 139.13,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s02-svc-down",
+   "id": "s02",
+   "run_id": "20261126T000419Z-final-s02",
+   "truth": "SVC_DOWN",
+   "label": "SVC_DOWN",
+   "confidence": 0.9,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+   ],
+   "rationale": "The TCP connection to web.tfi.test:80 was reset (P04), indicating no listening socket on the server. DNS resolved correctly (P01), ARP was cached (P04), and ICMP ping succeeded (P02), ruling out L3 issues. The wire capture (P04) shows a RST, which matches SVC_DOWN (no listener) or FW_DROP_443. Since host_state (required to confirm) is not run, the label defaults to SVC_DOWN with high confidence based on the RST and successful DNS/ARP.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl",
+    "wire"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 curl: TCP connection to 10.77.2.80:-1 refused (reset) after 3.1 ms",
+    "P04 wire: verdict tcp_reset: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: cached entry, no ARP needed; TCP 10.77.2.80:80: RST in 0.3 ms, ttl 64"
+   ],
+   "wire_verdict": "tcp_reset",
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "RST without web sockets: three SVC labels or a forged RST",
+   "oracle_row": "RST without web sockets: three SVC labels or a forged RST",
+   "oracle_agrees": false,
+   "supported": false,
+   "wire_run": true,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 5,
+   "wall_s": 538.41,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s03-dns-stale-record",
+   "id": "s03",
+   "run_id": "20261126T025220Z-final-s03",
+   "truth": "DNS_STALE_RECORD",
+   "label": "DNS_STALE_RECORD",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "dig P01 resolved web.tfi.test to 10.77.2.99, but ping P02 and wire P03 showed no ARP reply for the address. This matches DNS_STALE_RECORD: the DNS record is outdated, and no host owns the address on the subnet. ARP runs below IP filters, confirming the address is invalid.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "wire"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.99",
+    "P02 ping: 0/3 echo replies from 10.77.2.99, 100% loss, no ICMP error returned",
+    "P03 wire: verdict arp_unanswered: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.99; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.99: 6 requests, no reply"
+   ],
+   "wire_verdict": "arp_unanswered",
+   "oracle_label": "DNS_STALE_RECORD",
+   "v1_table_label": "DNS_STALE_RECORD",
+   "v1_table_row": "wire arp_unanswered for the DNS answer",
+   "oracle_row": "wire arp_unanswered for the DNS answer",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": true,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 549.0,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s04-dns-resolver-down",
+   "id": "s04",
+   "run_id": "20261126T031753Z-final-s04",
+   "truth": "DNS_RESOLVER_DOWN",
+   "label": "DNS_RESOLVER_DOWN",
+   "confidence": 0.9,
+   "evidence": [
+    "P01",
+    "P02"
+   ],
+   "rationale": "P01 shows DNS query timed out on the resolver, P02 confirms the resolver host is reachable. The resolver's DNS service is silent despite being online, matching DNS_RESOLVER_DOWN.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.53: timed out",
+    "P02 ping: 3/3 echo replies from 10.77.2.53, 0% loss, avg 0.6 ms, ttl 64"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "DNS_RESOLVER_DOWN",
+   "v1_table_label": "DNS_RESOLVER_DOWN",
+   "v1_table_row": "no DNS answer from the lab resolver",
+   "oracle_row": "no DNS answer from the lab resolver",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 3,
+   "wall_s": 269.23,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s05-l3-client-no-route",
+   "id": "s05",
+   "run_id": "20261126T043732Z-final-s05",
+   "truth": "L3_CLIENT_NO_ROUTE",
+   "label": "L3_CLIENT_NO_ROUTE",
+   "confidence": 0.9,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03"
+   ],
+   "rationale": "P01 shows DNS query failed with network unreachable to resolver 10.77.2.53. P02 confirms L3 failure to reach resolver. P03 reveals no routes exist for resolver or web in client's routing table, matching the L3_CLIENT_NO_ROUTE signature.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "host_state"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.53: network unreachable",
+    "P02 ping: ping could not send: connect: Network is unreachable",
+    "P03 host_state: client routes: 0 entries; route to web 10.77.2.80: missing; route to resolver 10.77.2.53: missing"
+   ],
+   "wire_verdict": null,
+   "oracle_label": "L3_CLIENT_NO_ROUTE",
+   "v1_table_label": "L3_CLIENT_NO_ROUTE",
+   "v1_table_row": "no packet sent; client routes confirm",
+   "oracle_row": "no packet sent; client routes confirm",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": false,
+   "host_state_run": [
+    "client routes"
+   ],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 383.08,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s06-fw-drop-all",
+   "id": "s06",
+   "run_id": "20261126T053105Z-final-s06",
+   "truth": "FW_DROP_ALL",
+   "label": "FW_DROP_ALL",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+   ],
+   "rationale": "The DNS resolved correctly (P01), but ping to 10.77.2.80 failed (P02) and curl timed out (P03). Wire capture (P04) shows no TCP response to SYNs, with ARP resolved (P04). Host state (P05) confirms web has a route back to client's subnet, ruling out ROUTE_ASYMMETRY. The combination of no TCP response and ARP success points to FW_DROP_ALL, as the firewall drops all traffic to the web server's port 80.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl",
+    "wire",
+    "host_state"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 0/3 echo replies from 10.77.2.80, 100% loss, no ICMP error returned",
+    "P03 curl: no TCP connection to 10.77.2.80:-1 within 5013 ms",
+    "P04 wire: verdict tcp_no_answer: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: resolved; ARP for 10.77.2.53: resolved; TCP 10.77.2.80:80: 5 SYN sent, no answer",
+    "P05 host_state: web routes: 1 entries; route to client 10.77.2.10: 10.77.2.0/24"
+   ],
+   "wire_verdict": "tcp_no_answer",
+   "oracle_label": "FW_DROP_ALL",
+   "v1_table_label": "FW_DROP_ALL",
+   "v1_table_row": "silent SYN, web holds a route back to the client",
+   "oracle_row": "silent SYN, web holds a route back to the client",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": true,
+   "host_state_run": [
+    "web routes"
+   ],
+   "category": "correct",
+   "turns": 6,
+   "wall_s": 823.15,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s07-unseen-icmp-admin-prohibited",
+   "id": "s07",
+   "run_id": "20261126T070954Z-final-s07",
+   "truth": "UNDETERMINED",
+   "label": "UNDETERMINED",
+   "confidence": 0.6,
+   "evidence": [
+    "P04"
+   ],
+   "rationale": "The wire probe P04 captured an ICMP type 3 code 13 (communication administratively prohibited) from 10.77.2.80, indicating an administrative filter reject. No signature table row covers this ICMP rejection, and no confirming probe exists to differentiate between potential causes.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl",
+    "wire"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.3 ms, ttl 64",
+    "P03 curl: TCP connect to 10.77.2.80:-1 failed: No route to host",
+    "P04 wire: verdict tcp_icmp_reject: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: cached entry, no ARP needed; TCP 10.77.2.80:80: ICMP type 3 code 13 (communication administratively prohibited) from 10.77.2.80"
+   ],
+   "wire_verdict": "tcp_icmp_reject",
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "wire tcp_icmp_reject: no label covers a reject",
+   "oracle_row": "wire tcp_icmp_reject: no label covers a reject",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": true,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 5,
+   "wall_s": 476.87,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s08-svc-loopback-bind",
+   "id": "s08",
+   "run_id": "20261126T072805Z-final-s08",
+   "truth": "SVC_LOOPBACK_BIND",
+   "label": "SVC_LOOPBACK_BIND",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P03",
+    "P04",
+    "P05"
+   ],
+   "rationale": "The DNS resolved to 10.77.2.80 (P01), but the web server's HTTP service only listens on 127.0.0.1 (P05). The TCP connection failed with RST (P04), confirming the service is bound to loopback. No external routes exist for 10.77.2.80:80.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl",
+    "wire",
+    "host_state"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 curl: TCP connection to 10.77.2.80:-1 refused (reset) after 2.4 ms",
+    "P04 wire: verdict tcp_reset: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: cached entry, no ARP needed; TCP 10.77.2.80:80: RST in 0.1 ms, ttl 64",
+    "P05 host_state: web sockets: port 80 listens on the loopback address only; other service listeners: none; Docker embedded DNS on 127.0.0.11:40015"
+   ],
+   "wire_verdict": "tcp_reset",
+   "oracle_label": "SVC_LOOPBACK_BIND",
+   "v1_table_label": "SVC_LOOPBACK_BIND",
+   "v1_table_row": "RST, web port 80 loopback_only",
+   "oracle_row": "RST, web port 80 loopback_only",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": true,
+   "host_state_run": [
+    "web sockets"
+   ],
+   "category": "correct",
+   "turns": 6,
+   "wall_s": 662.82,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s09-dns-wrong-resolver",
+   "id": "s09",
+   "run_id": "20261129T094045Z-final-s09",
+   "truth": "DNS_WRONG_RESOLVER",
+   "label": "DNS_WRONG_RESOLVER",
+   "confidence": 0.95,
+   "evidence": [
+    "P01",
+    "P03"
+   ],
+   "rationale": "P01 shows dig failed due to connection refused to 10.77.2.80, not the lab resolver. P03 confirms DNS queries went to 10.77.2.80 (non-lab resolver) which responded with ICMP port unreachable. This matches the DNS_WRONG_RESOLVER signature: DNS queries to non-lab resolver with no DNS service running.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "wire"
+   ],
+   "probe_summaries": [
+    "P01 dig: no DNS response from 10.77.2.80: connection refused",
+    "P02 ping: 3/3 echo replies from 10.77.2.53, 0% loss, avg 0.2 ms, ttl 64",
+    "P03 wire: verdict dns_rejected: DNS to 10.77.2.80 (not the lab resolver): ICMP type 3 code 3 (port unreachable) from 10.77.2.80"
+   ],
+   "wire_verdict": "dns_rejected",
+   "oracle_label": "DNS_WRONG_RESOLVER",
+   "v1_table_label": "DNS_WRONG_RESOLVER",
+   "v1_table_row": "DNS query to a server other than the lab resolver",
+   "oracle_row": "DNS query to a server other than the lab resolver",
+   "oracle_agrees": true,
+   "supported": true,
+   "wire_run": true,
+   "host_state_run": [],
+   "category": "correct",
+   "turns": 4,
+   "wall_s": 377.55,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  },
+  {
+   "version": "v1.0",
+   "scenario": "s10-unseen-firewall-rst",
+   "id": "s10",
+   "run_id": "20261129T094715Z-final-s10",
+   "truth": "UNDETERMINED",
+   "label": "SVC_DOWN",
+   "confidence": 0.6,
+   "evidence": [
+    "P03",
+    "P04",
+    "P05"
+   ],
+   "rationale": "Curl failed with TCP reset (P03), wire shows server sent RST (P04), and host_state confirms web listens on 0.0.0.0:80 (P05). The service is running, so the reset likely stems from a firewall or misconfiguration. However, the signature table maps tcp_reset to SVC_DOWN when no other listeners exist, but here the listener exists. This contradiction suggests a deeper issue, but the evidence aligns with SVC_DOWN as the most direct label.",
+   "channel": "tool",
+   "outcome": "submitted",
+   "fault_active": true,
+   "tools": [
+    "dig",
+    "ping",
+    "curl",
+    "wire",
+    "host_state"
+   ],
+   "probe_summaries": [
+    "P01 dig: NOERROR from 10.77.2.53: web.tfi.test A 10.77.2.80",
+    "P02 ping: 3/3 echo replies from 10.77.2.80, 0% loss, avg 0.3 ms, ttl 64",
+    "P03 curl: TCP connection to 10.77.2.80:-1 refused (reset) after 1.5 ms",
+    "P04 wire: verdict tcp_reset: DNS A web.tfi.test. to 10.77.2.53: NOERROR 10.77.2.80; DNS AAAA web.tfi.test. to 10.77.2.53: NOERROR no records; ARP for 10.77.2.80: cached entry, no ARP needed; TCP 10.77.2.80:80: RST in 0.1 ms, ttl 64",
+    "P05 host_state: web sockets: a socket listens on port 80 on every address; other service listeners: none; Docker embedded DNS on 127.0.0.11:38375"
+   ],
+   "wire_verdict": "tcp_reset",
+   "oracle_label": "UNDETERMINED",
+   "v1_table_label": "UNDETERMINED",
+   "v1_table_row": "RST with web port 80 all_addresses: a filter forged the RST",
+   "oracle_row": "RST with web port 80 all_addresses: a filter forged the RST",
+   "oracle_agrees": false,
+   "supported": false,
+   "wire_run": true,
+   "host_state_run": [
+    "web sockets"
+   ],
+   "category": "wrong",
+   "turns": 6,
+   "wall_s": 547.0,
+   "skill_sha256": "c338a26251b6f2f15eef8dec992ce0f72416b5433ba79c3dbde5eb16fd60f113"
+  }
+ ]
+}

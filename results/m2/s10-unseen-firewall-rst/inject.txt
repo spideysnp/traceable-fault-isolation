@@ -1,0 +1,8 @@
+scenario s10
+ground truth UNDETERMINED
+Outside the label set: iptables on web answers TCP port 80 with a forged RST while nginx keeps listening.
+injected at 2026-11-24T03:51:37Z
+
+$ docker run --rm --network container:tfi-web --cap-add NET_ADMIN --cap-add NET_RAW tfi-lab/injector:0.1 iptables -I INPUT -p tcp --dport 80 -j REJECT --reject-with tcp-reset
+[exit 0]
+

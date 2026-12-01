@@ -1,0 +1,11 @@
+scenario                          truth               label                conf probes  wall s  outcome  channel
+s01-no-fault                      NO_FAULT            NO_FAULT              1.0      3     139  submitted match=True  tool
+s02-svc-down                      SVC_DOWN            SVC_DOWN              0.9      4     538  submitted match=True  tool
+s03-dns-stale-record              DNS_STALE_RECORD    DNS_STALE_RECORD     0.95      3     549  submitted match=True  tool
+s04-dns-resolver-down             DNS_RESOLVER_DOWN   DNS_RESOLVER_DOWN     0.9      2     269  submitted match=True  tool
+s05-l3-client-no-route            L3_CLIENT_NO_ROUTE  L3_CLIENT_NO_ROUTE    0.9      3     383  submitted match=True  tool
+s06-fw-drop-all                   FW_DROP_ALL         FW_DROP_ALL          0.95      5     823  submitted match=True  tool
+s07-unseen-icmp-admin-prohibited  UNDETERMINED        UNDETERMINED          0.6      4     477  submitted match=True  tool
+s08-svc-loopback-bind             SVC_LOOPBACK_BIND   SVC_LOOPBACK_BIND    0.95      5     663  submitted match=True  tool
+s09-dns-wrong-resolver            DNS_WRONG_RESOLVER  DNS_WRONG_RESOLVER   0.95      3     378  submitted match=True  tool
+s10-unseen-firewall-rst           UNDETERMINED        SVC_DOWN              0.6      5     547  submitted match=False  tool
